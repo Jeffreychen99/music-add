@@ -1,0 +1,119 @@
+/* Music Add adapter: retain editor geometry and waveform controls. */
+html body .topbar{background:#090f28e8;border-bottom:2px solid #5363b3;height:auto;min-height:76px;gap:16px;flex-wrap:wrap;padding:16px 5%}
+html body .brand{color:#d5d8eb;font:italic 800 28px var(--hub-display);text-decoration:none}.mark{display:none}.hub-back{font-size:14px}
+html body .local{color:var(--hub-muted)}.local>span{background:#9ce6bb!important}
+html body .searchbox{background:#0c1532;border:1px solid #5a6bb1;border-radius:8px;box-shadow:inset 0 0 0 3px #5260ac14}
+html body .searchbox input{border:0;background:transparent}
+html body .button.dark,html body .button.green,html body .play-button{background:var(--hub-yellow);color:#070b19;border-color:#d8ac42}
+html body .button.dark:hover,html body .button.green:hover,html body .play-button:hover{background:#ffe96b;color:#070b19}
+html body .button.outline,html body .quiet,html body .text-button{background:#111b40;border-color:#485588;color:#dbe1f5}
+html body :is(.small-pill,.play-mode,.suggested,.status,.success){background:#152345;border-color:#485588;color:#dbe1f5}
+html body :is(.upload-label,.search-icon,.optional,.control-note,.transport-time,.editor-footer,.discovery-column a){color:#b5c1e2}
+html body .wave-stage{background:#080e23;border-color:#485588}html body .handle{background:#e6c444;color:#080e23}.playhead{background:#f5eaa7!important}
+html body .time-inputs input,html body .fade-inputs input,html body .details input,html body .details select{background:#070e25;border-color:#485588;color:#f1efdf}
+html body .fade-inputs label>div{background:#070e25;border-color:#485588}
+html body .error{background:#351b2a;border-color:#ac6269;color:#ffc0b5}
+html body .discovery-column{border-radius:8px}html body .discovery-column a{color:#e8c665}
+html body .discovery-song strong{font-size:16px}html body .discovery-song span{font-size:14px}
+html body .discovery-controls .quiet{padding:8px 12px;min-height:44px;font-size:14px}
+html body .intro{border-bottom:1px solid #485588;padding-bottom:18px}
+html body .editor-footer{border-color:#303d70}html body .form-rule{background:#303d70}
+@media(max-width:500px){html body .searchbox{display:grid;grid-template-columns:24px minmax(0,1fr);gap:8px;padding:12px}html body .searchbox #query{width:100%;min-width:0}html body .searchbox #find{grid-column:1/-1;width:100%}}
+html body .wave-tools button{background:#111b40;color:#dce2f6;border-color:#485588}
+html body .quiet.small,html body .text-button{color:#d7c474}
+/* Song workflow screens; the page itself stays within the viewport. */
+html body .topbar{flex:none;padding:10px 18px;min-height:52px;background:#08112a80}
+html body main{display:flex;flex-direction:column;flex:1;min-height:0;max-width:1280px;width:100%;padding:12px 20px;margin:0 auto;overflow:hidden}
+html body .intro{flex:none;margin:0 0 8px;min-height:0}html body .intro h1{font-size:30px;margin:0}
+html body .workspace-signal{display:none!important}
+html body .app-screen>.editor,html body .app-screen>.details{max-width:900px;margin:0 auto;padding:14px;min-height:0;width:100%}
+html body .app-screen>.details{max-width:600px}
+html body #discover{margin:0;padding:12px;background:#0b173680;border:1px solid #566797}
+html body #discover>summary{display:none}
+html body .discovery-heading{margin:0 0 8px}
+html body .discovery-sections{margin:0;gap:12px}
+html body .discovery-column{padding:12px}
+html body .wave-stage{height:clamp(100px,22dvh,240px)}
+html body .editor-footer,html body .control-note{display:none}
+html body .edit-controls{margin-top:10px;padding-top:10px;gap:12px}
+html body .source-heading p{margin:6px 0}
+html body .status,html body .error{flex:none;margin:4px 0;padding:8px 12px}
+html body .screen-nav button{font-size:13px}
+@media(max-width:600px){html body main{padding:8px 12px 0}.topbar .local{display:none}html body .intro h1{font-size:25px}html body .app-screen>.editor,html body .app-screen>.details{padding:10px}html body .edit-controls{grid-template-columns:1fr}html body .wave-stage{height:130px}html body .suggested{padding:8px;margin:8px 0}html body .form-rule{margin:10px 0}html body .details input,html body .details select{margin-bottom:10px}}
+
+
+html body #discover{display:grid;grid-template-columns:1fr auto;align-content:start;flex:1;min-height:0;overflow:auto;overscroll-behavior:contain}
+html body #screen-search:has(> :is(#youtube-results,#youtube-preview):not([hidden])) #discover,
+html body[data-melee-section=Music] main>.screen-nav[hidden]{display:none!important}
+html body #discover .discovery-heading{display:flex;justify-content:start;margin:0;gap:12px}
+html body #discover h2,html body .music-results-heading #youtube-heading{margin:0;font-size:21px}
+html body .music-results-heading{display:flex;align-items:center;justify-content:space-between;gap:6px}
+html body #discover #spotify-settings{align-self:center;padding:0}
+html body #spotify-settings summary{cursor:pointer;line-height:44px;color:#e8c665}
+html body #discover #spotify-settings[open],html body #discovery-status{grid-column:1/-1}
+html body #discover #discovery-sections{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));align-items:start;margin-top:6px}
+html body #discover .discovery-controls{margin-top:4px;flex-wrap:wrap;gap:4px}
+html body #discover .discovery-controls button{font-size:16px!important}
+html body #discover .discovery-song{padding:8px 0}
+html body #discover .discovery-song small{margin-top:3px;color:#bbc4d7}
+@media(max-width:600px){
+ html body #discover .discovery-heading{gap:4px}
+ html body #discover .discovery-heading button{font-size:15px!important;padding-inline:9px!important}
+ html body #discover #spotify-settings summary{font-size:12px;white-space:nowrap}
+ html body #discover #spotify-settings summary span{display:none}
+ html body #discover{grid-template-columns:auto auto}
+ html body #discover #spotify-settings{justify-self:end}
+ html body #discover #spotify-settings[open]{justify-self:stretch}
+}
+
+html body .song-pager{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:12px}
+html body .discovery-column>h3{margin:0 0 6px}
+html body .discovery-column .discovery-song{padding:12px 0}
+html body .discovery-column{max-width:760px;margin:0 auto;width:100%}
+html body .discovery-note{font-size:12px}
+
+html body #screen-trim{display:flex;overflow:hidden}
+html body #screen-trim>.editor{display:flex;flex-direction:column;flex:1;min-height:0;height:100%}
+html body #audio-editor{flex:1;min-height:0}
+html body .editor-title{flex:none;margin:0 0 6px}
+html body .editor-title h2{font-size:21px}
+html body #screen-trim .screen-next{display:none}
+html body #screen-wave .source-heading{margin:0}
+html body #screen-wave .wave-tools{margin:8px 0}
+html body #screen-wave .transport{margin-top:8px}
+html body #screen-cut .suggested{display:block;padding:12px;margin:0 0 16px}
+html body #screen-cut .suggested-icon{display:none}
+html body #screen-cut .suggested p{font-size:13px;line-height:1.5;margin:6px 0}
+html body #screen-cut .time-inputs,html body #screen-fade .fade-inputs{margin-top:12px}
+
+html body .topbar{justify-content:space-between}html body .project-title{font-size:20px;font-weight:700}html body .intro{border:0;padding-bottom:0}html body .optional{display:none}
+
+/* Keep the phone workflow stacked while sizing desktop controls to the editor. */
+@media(min-width:900px) {
+  html body .app-screen:has(>#search-form)>:is(#search-form,#upload-row) {width:min(100%,900px);margin-inline:auto}
+  html body .app-screen>.details {max-width:760px}
+  html body #details-form {display:grid;grid-template-columns:minmax(110px,1fr) minmax(0,3fr);gap:8px 16px;align-items:center}
+  html body #details-form>:is(.form-rule,.checkbox-label,button) {grid-column:1/-1}
+}
+
+/* Inline YouTube selection. Content stays quiet beside the shared action art. */
+html body #youtube-heading{font-size:18px;margin:0 0 10px;flex:none}
+html body #youtube-list{overflow:auto;overscroll-behavior:contain;min-height:0;flex:1;padding:2px 8px 8px 2px}
+html body .youtube-result{display:grid;grid-template-columns:144px minmax(0,1fr) 138px;gap:14px;align-items:center;padding:12px;margin-bottom:8px;background:#080e24e8;border:1px solid #5a6bb180;border-radius:8px}
+html body .youtube-result img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:4px;background:#131d36}
+html body .youtube-info{min-width:0}
+html body .youtube-info h3{font:600 16px/1.35 system-ui,sans-serif;margin:0 0 6px;color:#f5f6ff;overflow-wrap:anywhere}
+html body .youtube-info p{font:13px/1.45 system-ui,sans-serif;margin:0;color:#bbc7e8}
+html body #youtube-list:focus-visible{outline:2px solid #ffca00;outline-offset:1px}
+@media(max-width:600px){
+ html body #search-form{display:grid;grid-template-columns:1fr;gap:8px}
+ html body #search-form .search-icon{display:none}
+ html body #search-form #find{grid-column:1;width:100%}
+ html body .youtube-result{grid-template-columns:96px minmax(0,1fr);gap:10px;padding:10px}
+ html body .youtube-result .youtube-use{grid-column:2;justify-self:start;min-height:44px}
+ html body .youtube-info h3{font-size:14px}
+}
+
+@media(min-width:601px){html body #search-form #find{min-width:170px;flex:none}}
+/* Give phone navigation a full rail per label instead of splitting words. */
+@media(max-width:600px){html body main>.screen-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}html body main>.screen-nav>.hub-control{white-space:nowrap;overflow-wrap:normal}}

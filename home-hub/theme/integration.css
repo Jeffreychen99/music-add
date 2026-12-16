@@ -1,0 +1,216 @@
+
+/* theme */
+
+html body :is(.finance-panel,.chat-panel,.action,.server,.card,.editor,.details,.discovery-column,.number-dialog){background:linear-gradient(120deg,#101a3b,#080e26);border:1px solid var(--hub-line);border-radius:8px;box-shadow:inset 0 0 0 3px #5260ac14;color:var(--hub-text)}
+html body :is(.finance-panel,.chat-panel,.action,.server,.card,.editor,.details,.discovery-column){background:linear-gradient(125deg,#12224d99,#060d2280);backdrop-filter:blur(5px)}
+
+/* feature-scenes */
+
+html body:not([data-melee-scene=home]) :is(.card,.finance-panel,.editor,.details,.discovery-column,.chat-panel){background:#040919a6!important;backdrop-filter:none!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+/* Gallery: the selected audio is the subject, metadata is the quiet right pane. */
+html body[data-melee-scene=gallery] #screen-details>.details{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;max-width:1120px;height:100%;align-items:center;padding:20px!important;background:transparent!important}
+html body[data-melee-scene=gallery] .track-gallery{display:flex;flex-direction:column;justify-content:center;align-items:center;min-width:0;margin:0}
+html body[data-melee-scene=gallery] .track-gallery canvas{display:block;max-width:100%;width:100%;height:auto;aspect-ratio:2/1;background:#040716;border:1px solid #496344}
+html body[data-melee-scene=gallery] .track-gallery figcaption{display:flex;flex-direction:column;text-align:center;gap:10px;margin-top:22px;font:20px MeleeSIS,sans-serif}
+html body[data-melee-scene=gallery] .track-gallery strong{font:36px MeleeMenu,sans-serif;color:#ffca00}
+html body[data-melee-scene=stage] .discovery-column{min-width:0;padding:12px!important;overflow-wrap:anywhere}
+html body[data-melee-scene=stage] .discovery-column>h3{margin:0 0 4px;font-size:21px;color:#ffdc65}
+html body[data-melee-scene=stage] .discovery-description{margin:0 0 10px;font-size:14px;color:#bbc4d7}
+html body[data-melee-scene=stage] .discovery-song{border-top:1px solid #a79bb455}
+html body[data-melee-scene=stage] .discovery-note{margin:8px 0;color:#bbc4d7}
+html body[data-melee-scene=stage] #youtube-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;align-content:start}
+html body[data-melee-scene=stage] .youtube-result{display:flex;flex-direction:column;align-items:stretch;border-radius:0;border:1px solid #a89db7;background:#070a1acf;margin:0;padding:10px;gap:10px}
+html body[data-melee-scene=stage] .youtube-result img{border-radius:0;width:100%;max-height:150px;object-fit:cover}
+html body[data-melee-scene=stage] .youtube-result .youtube-use{align-self:center;width:170px;margin-top:auto}
+@media(max-width:700px){
+ html body[data-melee-scene=stage] #youtube-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ html body[data-melee-scene=stage] .youtube-result{padding:7px;gap:7px}html body[data-melee-scene=stage] .youtube-result .youtube-use{width:100%;font-size:15px!important}
+ html body[data-melee-scene=gallery] #screen-details>.details{display:flex!important;flex-direction:column;align-items:stretch;gap:18px;height:auto;padding:10px!important}
+ html body[data-melee-scene=gallery] .track-gallery canvas{max-height:120px;object-fit:contain}
+ html body[data-melee-scene=gallery] .track-gallery figcaption{margin-top:10px;font-size:15px}
+ html body[data-melee-scene=gallery] .track-gallery strong{font-size:26px}}
+
+html body[data-melee-scene=options] #search-form{display:grid!important;grid-template-columns:110px minmax(0,1fr);gap:0;max-width:680px!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;margin:28px auto 10px!important}
+html body[data-melee-scene=options] #search-form label{position:static!important;clip:auto!important;clip-path:none!important;width:auto!important;height:auto!important;overflow:visible!important;display:flex;align-items:center;padding:12px 16px;margin:0;background:#27303c80;border-bottom:1px solid #8a7d5855;font:22px MeleeMenu,sans-serif}
+html body[data-melee-scene=options] #search-form :is(input,select){width:100%;max-width:none!important;min-width:0;min-height:56px;background:#030713!important;border:1px solid #ad904b70!important;padding:12px 16px!important;font:18px MeleeSIS,sans-serif;box-sizing:border-box}
+html body[data-melee-scene=options] #search-form .search-icon{display:none}
+html body[data-melee-scene=options] #search-form #find{grid-column:2!important;justify-self:end;width:210px!important;margin-top:18px}
+@media(max-width:700px){html body[data-melee-scene=options] #search-form{grid-template-columns:75px minmax(0,1fr);margin-top:18px!important}html body[data-melee-scene=options] #search-form label{padding:10px 6px;font-size:17px}html body[data-melee-scene=options] #search-form :is(input,select){font-size:15px;padding:8px!important;min-height:50px}html body[data-melee-scene=options] #search-form #find{grid-column:1/-1!important;width:210px!important}}
+
+/* feature-layouts */
+
+/* Music uses ONE Stage Select shell, even as a song progresses into editing. */
+html body[data-melee-section=Music] .melee-scene-root{border:3px double #b8a8d0;border-radius:18px;--scene-line:#b8a8d0;--scene-fill:#573d72}
+html body[data-melee-section=Music] #screen-edit{overflow:auto;overscroll-behavior:contain;gap:10px;padding:12px 18px}
+html body[data-melee-section=Music] #search-form{display:grid;grid-template-columns:160px minmax(0,1fr) 180px;gap:12px;background:#0b1028d9!important;border:1px solid #8d83a5!important;border-radius:0!important;padding:18px!important;width:100%;max-width:100%;margin:12px 0 0!important}
+html body[data-melee-section=Music] #search-form :is(label,.search-icon){display:none}
+html body[data-melee-section=Music] #search-form :is(input,select){min-width:0;max-width:none;width:100%;border:1px solid #a198b6;border-radius:0;background:#030718;min-height:46px;padding:8px 12px}
+html body[data-melee-section=Music] #search-form #find{width:180px;grid-column:auto;margin:0}
+html body[data-melee-section=Music] #screen-search>#search-form{width:100%!important;max-width:none!important;margin-inline:0!important;box-sizing:border-box}
+html body[data-melee-section=Music] .upload-label{color:#efcc75;font:21px MeleeMenu,sans-serif;cursor:pointer}
+html body[data-melee-section=Music] #workspace.music-workspace{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(260px,1fr);gap:20px;width:100%;align-items:start;margin:0}
+html body[data-melee-section=Music] #workspace.music-workspace[hidden]{display:none}
+html body[data-melee-section=Music] .music-workspace>:is(.editor,.details){background:#090c21d9!important;border:1px solid #a298b4!important;padding:16px!important;min-width:0;border-radius:0!important}
+html body[data-melee-section=Music] .music-workspace h2{font:24px MeleeMenu,sans-serif;margin:0 0 14px;color:#e6d6a2}
+html body[data-melee-section=Music] .music-workspace .editor-title h2{position:static;width:auto;height:auto;clip-path:none;margin:0}
+html body[data-melee-section=Music] .wave-stage{height:clamp(100px,20dvh,190px);border-radius:0}
+html body[data-melee-section=Music] .edit-controls{display:flex;flex-direction:column;gap:8px;margin-top:10px;padding-top:0}
+html body[data-melee-section=Music] .edit-controls>.music-fades{width:100%}
+html body[data-melee-section=Music] :is(.music-fades,.music-suggestion)>summary{padding:6px 12px;background:#31324788;border:1px solid #9a8ca580;min-height:36px;font:18px MeleeMenu,sans-serif;cursor:pointer}
+html body[data-melee-section=Music] .music-suggestion{margin:6px 0}
+html body[data-melee-section=Music] .music-suggestion .suggested{margin:0;padding:10px}
+html body[data-melee-section=Music] .music-suggestion .suggested-icon{display:none}
+html body[data-melee-section=Music] .music-workspace #details-form{display:grid;grid-template-columns:75px minmax(0,1fr);gap:12px 10px;align-items:center}
+html body[data-melee-section=Music] #details-form label{font:14px MeleeSIS,sans-serif;color:#c6bbcf}
+html body[data-melee-section=Music] #details-form :is(input,select){width:100%;min-width:0;min-height:42px;margin:0;padding:8px;background:#030718;border:1px solid #a198b6;border-radius:0}
+html body[data-melee-section=Music] #details-form>:is(button,.checkbox-label,.form-rule){grid-column:1/-1}
+html body[data-melee-section=Music] #details-form>button{width:min(100%,260px);justify-self:center;margin:0}
+html body[data-melee-section=Music] #details-form .form-rule{margin:0}
+html body[data-melee-section=Music] .control-heading h3{font-size:17px;margin:0}
+html body[data-melee-section=Music] .time-inputs{margin:7px 0 0}
+html body[data-melee-section=Music] .time-inputs input{min-height:40px}
+html body[data-melee-section=Music] .source-heading p{overflow-wrap:anywhere}
+html body[data-melee-section=Music] .music-loaded .intro{min-height:40px;margin:0}
+html body[data-melee-section=Music] main>.screen-nav{display:flex;justify-content:center;gap:20px}
+html body[data-melee-section=Music] main>.screen-nav>button{flex:0 1 280px}
+@media(max-width:700px){
+ html body[data-melee-section=Music] #search-form{grid-template-columns:minmax(0,1fr) 125px;gap:8px;padding:12px!important;margin:8px 0 0!important}
+ html body[data-melee-section=Music] #search-form #find{width:125px;min-width:0;font-size:18px!important}
+ html body[data-melee-section=Music] #workspace.music-workspace{grid-template-columns:1fr;gap:12px}
+ html body[data-melee-section=Music] .music-workspace>:is(.editor,.details){padding:10px!important}
+ html body[data-melee-section=Music] .wave-stage{height:110px}
+ html body[data-melee-section=Music] .wave-tools{margin:5px 0}
+ html body[data-melee-section=Music] .wave-tools button{font-size:13px!important;padding:5px;min-height:36px}
+ html body[data-melee-section=Music] .music-workspace #details-form{gap:8px}
+ html body[data-melee-section=Music] main>.screen-nav{gap:8px;display:flex}}
+html body[data-melee-section=Music] .topbar{justify-content:flex-start;gap:14px}
+html body[data-melee-section=Music] .topbar .project-title{border-left:1px solid #8e92aa66;padding-left:14px;font:22px MeleeSIS,sans-serif}
+html body[data-melee-section=Music] .melee-scene-root>.screen-stack{overflow:hidden}
+/* The old editor card's 26px inner gutters do not belong inside the merged pane. */
+html body[data-melee-section=Music] .music-workspace .editor-title{padding:0!important;margin:0 0 6px!important}
+html body[data-melee-section=Music] .music-workspace :is(.source-heading,.wave-tools,.wave-stage,.ruler,.transport,.edit-controls){margin-inline:0!important;padding-inline:0!important}
+html body[data-melee-section=Music] .music-workspace .source-heading{margin-block:0 5px}
+html body[data-melee-section=Music] .music-workspace .wave-tools{margin-block:4px 8px}
+html body[data-melee-section=Music] .music-workspace .transport{margin-block:6px 8px}
+html body[data-melee-section=Music] .music-workspace .edit-controls{padding-bottom:0;margin-top:6px}
+html body[data-melee-section=Music] .music-workspace .wave-stage{height:clamp(90px,15dvh,140px)}
+html body[data-melee-section=Music] .music-workspace .control-heading{margin:0}
+html body[data-melee-section=Music] main>.intro{position:absolute;right:22px;top:4px;z-index:3;min-height:0!important;margin:0!important}
+html body[data-melee-section=Music] .music-workspace .time-inputs{font-size:12px;gap:8px}
+html body[data-melee-section=Music] .music-workspace .time-inputs input{font-size:18px;padding:7px;margin-top:3px}
+@media(max-width:700px){html body[data-melee-section=Music] main>.intro{top:37px;right:12px}html body[data-melee-section=Music] .music-loaded #screen-edit{padding-top:45px}html body[data-melee-section=Music] .music-workspace .wave-stage{height:100px}}
+
+html body[data-melee-section=Music] .music-workspace .edit-controls{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+html body[data-melee-section=Music] .music-workspace .edit-controls>div{grid-column:1/-1}
+html body[data-melee-section=Music] .music-workspace .edit-controls>details{margin:0!important;min-width:0}
+html body[data-melee-section=Music] .music-workspace .wave-stage{height:90px}
+html body[data-melee-section=Music] .music-workspace :is(.wave-tools,.transport){min-height:36px}
+html body[data-melee-section=Music] .music-workspace :is(.wave-tools button,#preview-original,#play){min-height:36px!important;height:36px!important;padding-block:4px!important}
+html body[data-melee-section=Music] .music-workspace #keep-all{min-height:30px!important;height:30px!important;font-size:16px!important;padding:4px 10px!important}
+html body[data-melee-section=Music] .music-workspace .time-inputs input{min-height:36px;height:36px;box-sizing:border-box}
+html body[data-melee-section=Music] .music-workspace .control-heading{min-height:30px}
+html body[data-melee-section=Music] .music-workspace .music-fades[open],html body[data-melee-section=Music] .music-workspace .music-suggestion[open]{grid-column:1/-1}
+
+html body[data-melee-section=Music] .music-save-actions{grid-column:1/-1;display:flex;flex-direction:column;align-items:center;gap:8px}
+html body[data-melee-section=Music] .music-save-actions>button{width:min(100%,260px);margin:0}
+html body[data-melee-section=Music] .music-zoom{display:contents}
+html body[data-melee-section=Music] .music-zoom>summary{display:none}
+html body[data-melee-section=Music] .music-zoom>.wave-tools{display:flex}
+@media(max-width:700px){
+ html body[data-melee-section=Music] main>.intro{top:-7px;right:8px;width:135px}
+ html body[data-melee-section=Music] #reset{min-width:130px!important;width:135px!important;font-size:17px!important;min-height:36px!important}
+ html body[data-melee-section=Music] .melee-scene-title{font-size:20px}
+ html body[data-melee-section=Music] .melee-scene-title>strong{padding-right:15px}
+ html body[data-melee-section=Music] .music-loaded #screen-edit{padding-top:7px}
+ html body[data-melee-section=Music] .music-workspace .source-heading{display:none}
+ html body[data-melee-section=Music] .music-workspace h2{font-size:20px;margin-bottom:7px}
+ html body[data-melee-section=Music] .music-workspace .editor-title{margin-bottom:5px!important}
+ html body[data-melee-section=Music] .music-zoom{display:block;margin-bottom:5px}
+ html body[data-melee-section=Music] .music-zoom>summary{display:block;font:14px MeleeSIS,sans-serif;cursor:pointer;color:#c8b8d4;padding:4px 0}
+ html body[data-melee-section=Music] .music-zoom:not([open])>.wave-tools{display:none}
+ html body[data-melee-section=Music] .music-workspace .music-suggestion>summary,html body[data-melee-section=Music] .music-workspace .music-fades>summary{font-size:15px;white-space:nowrap;padding:6px;min-height:32px}
+ html body[data-melee-section=Music] .music-workspace .transport{margin:4px 0!important}
+ html body[data-melee-section=Music] .music-save-actions{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+ html body[data-melee-section=Music] .music-save-actions>button{width:100%;min-width:0!important;font-size:17px!important}
+ html body[data-melee-section=Music] .music-workspace #details-form{grid-template-columns:64px minmax(0,1fr);gap:6px 8px}
+ html body[data-melee-section=Music] .music-workspace #details-form :is(input,select){min-height:38px;height:38px;padding:6px;font-size:15px}}
+
+@media(max-width:700px){
+ html body[data-melee-section=Music] .music-workspace .editor{position:relative}
+ html body[data-melee-section=Music] .music-workspace #duration-badge{display:none}
+ html body[data-melee-section=Music] .music-zoom{position:absolute;right:12px;top:7px;z-index:3}
+ html body[data-melee-section=Music] .music-zoom[open]{background:#101329;padding:5px;border:1px solid #a298b4}
+ html body[data-melee-section=Music] .music-workspace .wave-stage{height:70px}
+ html body[data-melee-section=Music] .music-workspace #details-form label{font-size:12px}}
+
+
+/* Search, preview and edit share a frame but own separate panels. */
+html body[data-melee-section=Music] #screen-search {
+ display:flex; flex-direction:column; gap:8px; padding:8px 12px; overflow:hidden;
+}
+html body[data-melee-section=Music] #screen-search>#youtube-results {
+ display:flex; flex-direction:column; flex:1; min-height:0;
+}
+html body[data-melee-section=Music] :is(#screen-search,#screen-edit,#youtube-preview,#youtube-results)[hidden] {
+ display:none!important;
+}
+html body[data-melee-section=Music] #youtube-preview {
+ display:flex; flex-direction:column; justify-content:center; align-items:center;
+ gap:10px; padding:4px; min-height:0; height:100%; overflow:auto;
+}
+html body[data-melee-section=Music] #preview-heading {
+ max-width:680px; margin:0; font-size:18px; text-align:center;
+}
+html body[data-melee-section=Music] #preview-player {width:min(100%,680px)}
+html body[data-melee-section=Music] #preview-player iframe {
+ display:block; border:0; width:100%; height:clamp(200px,45dvh,382px);
+}
+html body[data-melee-section=Music] .preview-actions {
+ display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:10px;
+}
+html body[data-melee-section=Music] #search-form {
+ display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center;
+}
+html body[data-melee-section=Music] #search-form[hidden] {display:none!important}
+html body[data-melee-section=Music] .music-save-actions {
+ display:flex; flex-direction:column; gap:4px; align-items:stretch;
+}
+html body[data-melee-section=Music] .music-save-actions>#save {
+ width:100%; min-height:54px!important; font-size:24px!important;
+}
+html body[data-melee-section=Music] .music-save-actions>#save-only {
+ box-sizing:border-box; width:clamp(min(100%, 148px), 50%, 100%); min-width:0!important;
+ min-height:54px!important; padding:6px 28px 6px 16px!important;
+ align-self:center; background:transparent; border:0; font-size:20px!important;
+}
+html body[data-melee-section=Music] #spotify-settings {padding:4px 12px}
+html body[data-melee-section=Music] #spotify-form {
+ display:flex; flex-wrap:wrap; align-items:end; gap:8px; padding:6px 0;
+}
+html body[data-melee-section=Music] #spotify-form p {width:100%; margin:0}
+html body[data-melee-section=Music] #spotify-form label {display:grid; gap:3px}
+@media(max-width:700px){
+ html body[data-melee-section=Music] #screen-search {padding:6px}
+ html body[data-melee-section=Music] #youtube-preview {justify-content:flex-start}
+ html body[data-melee-section=Music] #preview-player iframe {height:clamp(200px,36dvh,300px)}
+ html body[data-melee-section=Music] .preview-actions {gap:6px}
+ html body[data-melee-section=Music] main>.screen-nav {grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+html body[data-melee-section=Music] #youtube-results {width:100%; margin:0 auto}
+html body[data-melee-section=Music] #youtube-list .youtube-result {padding:0}
+html body[data-melee-section=Music] #youtube-list .youtube-use {
+ display:flex; flex-direction:column; align-items:stretch; text-align:left;
+ width:100%; height:100%; gap:8px; padding:8px; border:0; background:transparent;
+}
+html body[data-melee-section=Music] #youtube-list .youtube-use:hover:not(:disabled) {background:#262b49}
+html body[data-melee-section=Music] #youtube-list .youtube-info h3 {margin-bottom:3px}
+@media(max-width:700px){
+ html body[data-melee-section=Music] #screen-edit {padding:6px}
+ html body[data-melee-section=Music] main>.screen-nav {display:grid;gap:6px}}
+@media(max-width:700px){
+ html body[data-melee-section=Music] main>.screen-nav{
+  grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:3px;
+ }
+ html body[data-melee-section=Music] main>.screen-nav>.hub-control{
+  padding-inline:6px 14px;font-size:16px;
+ }}

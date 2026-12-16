@@ -1,0 +1,25 @@
+{
+  "id": "music",
+  "title": "Music",
+  "paths": [
+    "/music",
+    "/music/"
+  ],
+  "home": "/music/",
+  "warm": "/music/",
+  "script": "/music/static/app.js",
+  "entry": "../music_add/static/app.js",
+  "shortcuts": [
+    [
+      "Search & Discover",
+      "/music/#search"
+    ]
+  ],
+  "build": {
+    "css": "../music_add/static/app.css",
+    "theme": "theme/music.css"
+  },
+  "scene": "theme/scene.js",
+  "styles": "theme/integration.css",
+  "preview": "preview.svg"
+}
