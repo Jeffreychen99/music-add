@@ -1,0 +1,12 @@
+#!/bin/sh
+app_dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+if [ -x "$app_dir/.venv/bin/python" ]; then
+    PATH="$app_dir/.venv/bin:$PATH"
+    export PATH
+    PYTHONPATH="$app_dir${PYTHONPATH:+:$PYTHONPATH}"
+    export PYTHONPATH
+    exec "$app_dir/.venv/bin/python" -m music_add "$@"
+fi
+PYTHONPATH="$app_dir${PYTHONPATH:+:$PYTHONPATH}"
+export PYTHONPATH
+exec python3 -m music_add "$@"

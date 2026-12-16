@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="music-token" content="__MUSIC_TOKEN__" />
+    <meta name="theme-color" content="#080e24" /><title>Music Add · Home Hub</title>
+    <link rel="stylesheet" href="/app.css" />
+    <script src="/app.js" defer></script>
+  <link rel="preload" href="melee-assets/menu-lettering.ttf" as="font" type="font/ttf" crossorigin><link rel="preload" href="melee-assets/sis-lettering.ttf" as="font" type="font/ttf" crossorigin><meta name="color-scheme" content="dark"></head>
+  <body>
+    <header class="topbar">
+      <a class="brand hub-utility-tool" href="/#home" aria-label="Home Hub main menu">‹ Menu</a><span class="project-title">Music Add</span>
+    </header>
+    <main>
+      <section class="intro">
+        <div>
+          <h1 id="page-title">Search</h1>
+        </div>
+      </section>
+      <form id="search-form" class="searchbox">
+        <label class="sr-only" id="query-label" for="query"
+          >Song or artist</label
+        ><span class="search-icon" aria-hidden="true">⌕</span
+        ><input
+          id="query" aria-label="Search songs or video URL"
+          placeholder="Song, artist, or YouTube link" maxlength="1000"
+          autocomplete="off"
+          required
+        /><button id="find" class="button dark" type="submit">
+          Search
+        </button>
+      </form>
+      <section id="youtube-results" aria-labelledby="youtube-heading" hidden>
+        <div class="music-results-heading">
+          <h2 id="youtube-heading" tabindex="-1"></h2>
+          <button id="show-picks" class="hub-utility-tool" type="button">Back to picks</button>
+        </div>
+        <p id="youtube-empty" hidden>No videos found. Try a different song or artist.</p>
+        <div id="youtube-list" role="list" aria-label="YouTube search results" tabindex="0"></div>
+      </section>
+      <section id="youtube-preview" aria-labelledby="preview-heading" hidden>
+        <h2 id="preview-heading" tabindex="-1"></h2>
+        <div id="preview-player"></div>
+        <div class="preview-actions">
+          <button id="preview-back" type="button" class="hub-compact">Back to search</button>
+          <a id="preview-youtube" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
+          <button id="choose-video" type="button" class="button green">Download</button>
+        </div>
+      </section>
+      <div id="status" class="status" role="status" aria-live="polite" hidden>
+        <span id="status-text"></span>
+      </div>
+      <div id="error" class="error" role="alert" hidden></div>
+      <div id="workspace" class="workspace" hidden>
+        <section class="editor" aria-labelledby="editor-title">
+          <div class="section-title editor-title">
+            <div>
+              <h2 id="editor-title">Trim &amp; fade</h2>
+            </div>
+            <span id="duration-badge" class="small-pill">No audio loaded</span>
+          </div>
+          <div id="audio-editor" hidden>
+            <div class="source-heading">
+              <p id="source-title"></p>
+            </div>
+            <div class="wave-tools">
+              <div role="group" aria-label="Waveform zoom">
+                <button id="zoom-in" type="button" aria-label="Zoom in">
+                  ＋</button
+                ><button id="zoom-out" type="button" aria-label="Zoom out">
+                  −</button
+                ><button id="zoom-all" type="button">Whole track</button>
+              </div>
+              <span id="zoom-label">Full view</span>
+            </div>
+            <div class="wave-stage" id="wave-stage">
+              <canvas
+                id="waveform"
+                aria-label="Audio waveform. Use the start and end sliders or time fields below to edit."
+              ></canvas>
+              <div id="playhead" class="playhead"></div>
+              <div
+                class="handle start-handle"
+                id="start-handle"
+                role="slider"
+                tabindex="0"
+                aria-label="Trim start"
+                aria-valuemin="0"
+              >
+                <span>IN</span>
+              </div>
+              <div
+                class="handle end-handle"
+                id="end-handle"
+                role="slider"
+                tabindex="0"
+                aria-label="Trim end"
+                aria-valuemin="0"
+              >
+                <span>OUT</span>
+              </div>
+            </div>
+            <div class="ruler">
+              <span id="ruler-start">0:00</span><span id="ruler-mid"></span
+              ><span id="ruler-end"></span>
+            </div>
+            <div class="transport">
+              <button
+                id="play"
+                class="play-button"
+                aria-label="Preview your edit"
+              >
+                ▶
+              </button>
+              <div class="transport-time">
+                <span id="current-time">0:00.00</span
+                ><span class="divider">/</span
+                ><span id="kept-time">0:00.00</span>
+              </div>
+              <button
+                id="preview-original"
+                class="quiet small"
+                aria-label="Compare original"
+              >
+                Original</button
+              ><span id="play-mode" class="play-mode">Your edit</span>
+            </div>
+            <audio id="audio" preload="metadata"></audio>
+            <div id="suggested" class="suggested" hidden>
+              <span class="suggested-icon" aria-hidden="true">✦</span>
+              <div>
+                <strong>Suggested cut</strong>
+                <p id="suggestion-text"></p>
+              </div>
+              <button id="apply-suggestion" class="quiet small">
+                Use suggestion ↗
+              </button>
+            </div>
+            <div class="edit-controls">
+              <div>
+                <div class="control-heading">
+                  <h3>Keep this part</h3>
+                  <button id="keep-all" class="text-button">Reset edits</button>
+                </div>
+                <div class="time-inputs">
+                  <label
+                    >START<input
+                      id="start"
+                      type="text"
+                      inputmode="decimal"
+                      value="0:00.000" /></label
+                  ><span class="time-arrow">→</span
+                  ><label
+                    >END<input
+                      id="end"
+                      type="text"
+                      inputmode="decimal"
+                      value="0:00.000"
+                  /></label>
+                </div>
+                <p class="control-note">
+                  Drag the handles or enter an exact time.
+                </p>
+              </div>
+              <div>
+                <div class="control-heading">
+                  <h3>Soften the edges</h3>
+                  <span class="optional">OPTIONAL</span>
+                </div>
+                <div class="fade-inputs">
+                  <label
+                    >FADE IN
+                    <div>
+                      <input
+                        id="fade-in"
+                        type="number"
+                        min="0"
+                        step="0.1"
+                        value="0"
+                      /><span>sec</span>
+                    </div></label
+                  ><label
+                    >FADE OUT
+                    <div>
+                      <input
+                        id="fade-out"
+                        type="number"
+                        min="0"
+                        step="0.1"
+                        value="0"
+                      /><span>sec</span>
+                    </div></label
+                  >
+                </div>
+                <p class="control-note">0 = no fade.</p>
+              </div>
+            </div>
+          </div>
+          <div class="editor-footer">
+            <span><i class="dot"></i>Original preserved</span
+            ><span>Volume matched automatically</span>
+          </div>
+        </section>
+        <aside class="details" aria-labelledby="details-title">
+          <h2 id="details-title">Song details</h2>
+          <form id="details-form">
+            <label for="title">TITLE</label
+            ><input
+              id="title"
+              name="title"
+              placeholder="Song title"
+              required
+            /><label for="artist">ARTIST</label
+            ><input
+              id="artist"
+              name="artist"
+              placeholder="Artist" list="library-artists"
+              required
+            /><label for="genre">GENRE</label
+            ><datalist id="library-artists"></datalist><datalist id="library-genres"></datalist><input id="genre" name="genre" list="library-genres" placeholder="Genre" required />
+            <div class="form-rule"></div>
+            <label for="playlist">PLAYLIST</label
+            ><select id="playlist">
+              <option value="">None · library only</option></select
+            ><label id="duplicate-control" class="checkbox-label" hidden
+              ><input id="allow-duplicate" type="checkbox" /><span
+                >Allow another copy if already in library</span
+              ></label
+            ><button id="save" type="submit" class="button green" disabled>
+              Add to Music <span aria-hidden="true">↗</span></button
+            ><button
+              id="save-only"
+              type="button"
+              class="quiet save-only"
+              disabled
+            >
+              Save MP3
+            </button>
+          </form>
+        </aside>
+      </div>
+      <section id="success" class="success" role="status" hidden>
+        <span class="success-check">✓</span>
+        <div>
+          <h2 id="success-title">Ready for your library.</h2>
+          <p id="success-detail"></p>
+        </div>
+        <button id="reset" type="button" class="button">New song</button>
+        <a id="download" class="quiet" hidden>Download MP3 ↓</a>
+      </section>
+      <section id="discover" class="discover" aria-label="Music discovery">
+        <div class="discovery-heading">
+          <h2>Discover</h2>
+          <button id="refresh-picks" class="hub-utility-tool" type="button">More picks ↻</button>
+        </div>
+        <details id="spotify-settings">
+          <summary aria-label="Spotify playlists">Spotify<span> playlists</span></summary>
+          <form id="spotify-form">
+            <p>Paste links to public copies of your personalized playlists.</p>
+            <label>Release Radar <input id="spotify-radar" type="url" placeholder="Spotify playlist URL"></label>
+            <label>Discover Weekly <input id="spotify-weekly" type="url" placeholder="Spotify playlist URL"></label>
+            <button type="submit" class="hub-compact">Save playlists</button>
+          </form>
+        </details>
+        <p id="discovery-status" role="status">Finding a few songs for you…</p>
+        <div id="discovery-sections" class="discovery-sections"></div>
+      </section>
+    </main>
+  </body>
+</html>
